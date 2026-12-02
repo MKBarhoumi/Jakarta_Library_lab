@@ -10,7 +10,9 @@ import java.util.List;
 @ApplicationScoped
 @Logged
 public class MemberService {
+
     private MemberRepository repository;
+
     protected MemberService() {
     }
 
@@ -24,8 +26,11 @@ public class MemberService {
     }
 
     public Member create(NewMember request) {
-        Member member = new Member(null, request.name(), request.email());
+        Member member = new Member(
+                request.name(),
+                request.email()
+        );
+
         return repository.save(member);
     }
-
 }

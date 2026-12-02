@@ -31,7 +31,7 @@ public class MemberResource {
     public Response create(@Valid NewMember request, @Context UriInfo uri) {
 
         Member created = service.create(request);
-        URI location = uri.getAbsolutePathBuilder().path(String.valueOf(created.id())).build();
+        URI location = uri.getAbsolutePathBuilder().path(String.valueOf(created.getId())).build();
 
         return Response.created(location).entity(created).build();
 
