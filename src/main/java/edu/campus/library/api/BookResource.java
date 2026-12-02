@@ -36,7 +36,7 @@ public class BookResource {
     @POST
     public Response create(@Valid NewBook request, @Context UriInfo uri) {
         Book created = service.create(request);
-        URI location = uri.getAbsolutePathBuilder().path(String.valueOf(created.id())).build();
+        URI location = uri.getAbsolutePathBuilder().path(String.valueOf(created.getId())).build();
 
         return Response.created(location).entity(created).build();
     }

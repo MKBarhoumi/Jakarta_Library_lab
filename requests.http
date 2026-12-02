@@ -119,3 +119,133 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8080/library/api/books
+
+###
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "New 01",
+  "author": "Me",
+  "isbn": "9780132000880"
+}
+
+###
+DELETE http://localhost:8080/library/api/books/1
+
+###
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "Clean Code",
+  "author": "Robert C. Martin",
+  "isbn": "9780132358884"
+}
+
+###
+POST http://localhost:8080/library/api/members
+Content-Type: application/json
+
+{
+  "name": "Test Member",
+  "email": "test@example.com"
+}
+
+### Testing the rollback
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "Rollback Test",
+  "author": "Lab Test",
+  "isbn": "9781000000001"
+}
+
+### Test 1 rollback
+POST http://localhost:8080/library/api/lab/rollback/runtime/19
+
+### Test 2 rollback
+GET http://localhost:8080/library/api/books/19
+
+### Contenue Testing the rollback
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "Rollback Test New",
+  "author": "Lab Test New",
+  "isbn": "9781000000002"
+}
+
+### Test 3 rollback
+POST http://localhost:8080/library/api/lab/checked/commit/20
+
+### Test 4 rollback
+GET http://localhost:8080/library/api/books/20
+
+### Contenue Testing the rollback
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "Rollback Test New 2",
+  "author": "Lab Test New 2",
+  "isbn": "9781000000003"
+}
+
+### Test 5 rollback
+POST http://localhost:8080/library/api/lab/checked/rollback/21
+
+### Test 6 rollback
+GET http://localhost:8080/library/api/books/21
+
+### Testing JTA & JMS
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "JTA Test",
+  "author": "Lab Test",
+  "isbn": "9781000000004"
+}
+
+###
+POST http://localhost:8080/library/api/members
+Content-Type: application/json
+
+{
+  "name": "New Member",
+  "email": "new@example.com"
+}
+
+###
+POST http://localhost:8080/library/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 33,
+  "memberId": 15
+}
+
+###
+POST http://localhost:8080/library/api/books
+Content-Type: application/json
+
+{
+  "title": "JMS Test",
+  "author": "JMS AU Test",
+  "isbn": "9781000000005"
+}
+
+###
+POST http://localhost:8080/library/api/lab/rollback/runtime/34
+
+### Test after ExecutorConfig & EmailSimulator
+POST http://localhost:8080/library/api/loans
+Content-Type: application/json
+
+{
+  "bookId": 34,
+  "memberId": 15
+}

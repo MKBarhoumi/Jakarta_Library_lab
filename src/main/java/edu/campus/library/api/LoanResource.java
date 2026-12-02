@@ -2,6 +2,7 @@ package edu.campus.library.api;
 
 import edu.campus.library.domain.Loan;
 import edu.campus.library.domain.NewLoan;
+import edu.campus.library.service.EmailSimulator;
 import edu.campus.library.service.LoanService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -23,6 +24,9 @@ public class LoanResource {
     @Inject
     private LoanService service;
 
+    @Inject
+    private EmailSimulator emailSimulator;
+
     @GET
     public List<Loan> list() {
         return service.findAll();
@@ -33,7 +37,9 @@ public class LoanResource {
 
         Loan loan = service.borrow(request.bookId(), request.memberId());
 
-        URI location = uri.getAbsolutePathBuilder().path(String.valueOf(loan.id())).build();
+        emailSimulator.sendLoanEmailAsync(loan.getId());
+
+        URI location = uri.getAbsolutePathBuilder().path(String.valueOf(loan.getId())).build();
 
         return Response.created(location).entity(loan).build();
 
